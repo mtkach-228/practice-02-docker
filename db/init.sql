@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS feeds (
+    id SERIAL PRIMARY KEY,
+    url TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS articles (
+    id SERIAL PRIMARY KEY,
+    feed_id INTEGER REFERENCES feeds(id),
+    title TEXT NOT NULL,
+    link TEXT UNIQUE NOT NULL,
+    content TEXT,
+    published_at TIMESTAMP
+);
